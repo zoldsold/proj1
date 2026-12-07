@@ -1,4 +1,4 @@
-# Design Completion Proposals v1.0.0.0 (design only, DRAFT, PENDING USER REVIEW)
+# Design Completion Proposals v1.0.0.2 (design only, DRAFT, PENDING USER REVIEW)
 
 Last updated: 2026-12-07. Purpose: one proposal for EVERY design item still open across the project docs, so the design phase can close in one review pass (user chose "draft all, review in one pass", roadmap order). Nothing here is decided. For each item, reply "accept", "change: ...", or "reject". Accepted items move into their owning doc (version bump), and this doc is then closed.
 
@@ -29,7 +29,7 @@ Format per item: **Proposal**, *Alternatives* (one line), Target doc, Concerns.
    *Alternatives: branches per gear type (weapons / armor / accessories).* Target: class-template.md.
 4. **How techniques fit the skill data shape (foundation-skills, Skill data shape concern):** **Proposal: one new shared effect `forge_step` with a mini-game id and a result table.** The mini-game is client UI only; the client sends timing intents, and the SERVER scores them against its own clock with a latency allowance and decides the quality. Ranks change only window width and quality caps, as data. *Alternatives: a named Blacksmith hook outside the effect set (not approved earlier).* Concerns: mini-game scoring is a cheat surface (perfect inputs); log perfect-rate per player into the cheat counters (Foundation 4, item 6) and cap quality by Will regardless of score; test on mobile touch latency.
 
-### B2. Pet Master tree
+### B2. Pet Master tree (REVIEWED 2026-12-07: items 1, 4, 6 accepted; item 5 CHANGED to "any tier at any stage"; saved in claude/pet-master-design-notes.md v1.0.0.17. Items 2, 3, 7 still pending)
 1. **Linked-tree rule (foundation-skills item 7):** **Proposal: the COMMAND tree uses the player's skill points; each pet's ability tree uses that PET's own points, earned from the pet's own Level.** Pet trees stay with the pet (a released or traded pet keeps its tree). The Command tree has passive nodes that boost every active pet; pet trees hold that pet's active skills. *Alternatives: one shared point pool across both (simpler, but every new pet is a respec problem).* Target: pet-master-design-notes.md, foundation-skills.md. Concerns: pet points must be server-granted from pet XP only; a pet's tree is saved inside the pet record (small, additive).
 2. **Command branches: Orders** (command speed, Qi cost, multi-pet focus), **Presence** (pet survival, recall cooldown, Bond growth), **Mastery** (Control XP gain within the cap, active-summon budget use). Already named in decisions; this sets their content.
 3. **Pet tree branches by temperament/species family: Fang** (damage), **Hide** (toughness, taunt), **Instinct** (utility: slow, scout, gather). Already named; one shared pet-tree template, species change only data.
@@ -38,13 +38,13 @@ Format per item: **Proposal**, *Alternatives* (one line), Target doc, Concerns.
 6. **Control table and Qi vs Control (Open 1):** **Proposal: Control XP per level reuses the shared curve (100 x L) on its own track; Control raises max Qi by a small step per 10 levels (placeholder +5%) and never Qi regen.** So high Control means longer commanding, not faster refills. Numbers tuned from alpha.
 7. **Parked items stay parked:** essence feeding, evolution trials, release, rhythm-Qi, feedback polish (post-alpha).
 
-### B3. Warrior tree
+### B3. Warrior tree (DEFERRED by user, 2026-12-07: focus on Pet Master first; not reviewed)
 1. **Resource: VIGOR** (candidate name, replaces "Stamina"). Fills by landing and blocking hits, drains slowly out of combat. Rewards staying in the fight. *Alternative: classic regen pool.*
 2. **Basic kit:** Strike (attack), **Brace** (block; a well-timed block = a counter window), **Riposte** (signature: guard-and-counter stance; spends Vigor).
 3. **Branches: Bulwark** (defence, party protection, taunt), **Onslaught** (damage, Vigor spending), **Discipline** (mobility, control resistance, gear-tier use within Resolve).
 Target: class-template.md, new section in foundation-skills or a class doc later.
 
-### B4. Mage tree
+### B4. Mage tree (DEFERRED by user, 2026-12-07: focus on Pet Master first; not reviewed)
 1. **Mastery name: INSIGHT** (candidate; replaces "Focus"-style placeholder). Caps highest spell tier and spellbook size, like the shared rule.
 2. **Resource: AETHER** (candidate; replaces "Mana"). Regenerates over time; charged spells spend more for more effect.
 3. **Basic kit:** Bolt (attack), **Blink** (short teleport; server-validated distance), **Surge** (signature: one chargeable spell).

@@ -1,4 +1,4 @@
-# Foundation 3: Skill Framework v1.0.0.14 (design only, DRAFT, nothing tested)
+# Foundation 3: Skill Framework v1.0.0.15 (design only, DRAFT, nothing tested)
 
 Last updated: 2026-11-20. Third foundation piece, after claude/foundation-combat.md and claude/foundation-items.md. Decide one question at a time; save each decision here. Not yet listed in the hub's document map (claude/unbound-experimental.md); add it when this doc is complete.
 
@@ -46,7 +46,7 @@ Skill points come from Player EXP level (hub, section 5).
 4. ~~Skill data shape~~ DONE (flat record, effect lists, rank table). Exact field list and the shared effect set are decided at spec time.
 5. ~~Tree shape~~ DONE (per-class branches, tiers, prerequisites, mastery gate). Branch lists per class come with each class tree.
 6. ~~Skill use rules~~ DONE (server-owned lazy cooldowns, not persisted; client cooldown is UI only). Interrupts and stuns: with the shared effect set at spec time.
-7. ~~Pet Master link~~ DONE in part (pet skills share the 6 slots). Still open: pet skill and cooldown design details, linked-tree rules (Command vs per-pet), with the Pet Master tree.
+7. ~~Pet Master link~~ DONE in part (pet skills share the 6 slots). Pet skill counts, cooldowns and linked-tree points DECIDED 2026-12-07 (split pools: player points for Command, pet's own points for its tree; see claude/pet-master-design-notes.md).
 8. ~~Shield and revive hooks~~ DONE (deferred to specific classes later; effect registry keeps it cheap).
 9. ~~Saved fields and anti-abuse~~ DONE (compact extensible `skills` table; server-only writes; sanitize repairs). Anti-abuse list: server-granted points, server-checked prerequisites and mastery gates, atomic respec, logged grants and spends, rate-limited skill use.
 

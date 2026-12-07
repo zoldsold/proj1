@@ -1,4 +1,4 @@
-# Pet Master Class Notes v1.0.0.17 (class-specific only; formerly "Pet Master Design Notes")
+# Pet Master Class Notes v1.0.0.18 (class-specific only; formerly "Pet Master Design Notes")
 
 Last updated: 2026-12-07 (tree decisions; earlier cleanup 2026-11-08). Only Pet Master decisions live here. General game notes (vision, principles, architecture, world, seasons, Thresholds engine, spawns, progression curve, anti-abuse, monetization, repo facts, open questions) moved to claude/unbound-experimental.md. Combat, death, PvP and pet fainting/recall live in claude/foundation-combat.md; items and loot in claude/foundation-items.md; the shared class rule in claude/class-template.md. Newest decision wins.
 
@@ -27,6 +27,16 @@ Pet Master supplies: its mastery stat (Control), pets (taming, Bond, stages, tie
 - **Pet actives per stage: 1 / 2 / 3 / 4** (stage 1 to stage 4). Each pet skill costs Qi and uses a server `readyAt` cooldown like every skill. The existing Devour (1.0 s cooldown) becomes a stage-2 Fang skill. Pet skills share the player's 6 slots (claude/foundation-skills.md). Concerns (mine): 3 active pets x up to 4 skills is a large choice set for 6 slots, so the UI lists only skills of pets that are out; stage 1-2 repo pets have `Skills = {}` today, so data must add stage-1 skills.
 - **Control vs Qi: Control raises MAX Qi only** (placeholder: +5% per 10 Control levels; one data constant). Qi regen never changes with Control, so high Control means longer commanding, not faster refills. Command-tree Orders nodes may still lower Qi costs (through the skill data, within caps).
 
+- **Tier odds (user, 2026-12-07): FIXED ODDS PER ZONE.** Each zone and Threshold rank has its own fixed tier-odds row in one data table (placeholder for the lowest zone: Common 80%, Epic 15%, Legendary 4.5%, Mythic 0.5%; harder zones shift toward high tiers). Inside a zone, odds are the same at every stage. Concerns (mine): odds are server-side and never sent as a promise; the pity counter still never applies to pets (decision 11); published odds are not required (no Robux involved), but showing them builds trust.
+- **Pet-tree respec (user, 2026-12-07): SAME AS THE PLAYER.** One respec token or one paid respec resets ONE pet's tree. Same token counter, same paid price curve (claude/foundation-skills.md). Concerns (mine): a player with many pets may burn tokens fast; watch respec counts per pet in alpha data.
+- **Command tree content (user, accepted 2026-12-07):** Orders (command speed, Qi cost, multi-pet focus), Presence (pet survival, recall cooldown, Bond growth), Mastery (Control XP gain within the cap, active-summon budget). Node lists at spec time.
+- **Pet tree build (user direction 2026-12-07: the tree depends on species, attribute (water, fire, etc.), stage and rarity, but stays simple to build). Structure is MINE, please correct:** one shared pet-tree template, assembled from four data layers, no per-pet hand-made trees:
+  1. **Species** picks 2 of the 3 role branches (Fang damage, Hide toughness/taunt, Instinct utility); for example a wolf gets Fang + Instinct.
+  2. **Attribute** adds 1 attribute branch (Water, Fire, Earth, Wind as placeholders) with a few shared nodes per attribute, reused by every pet of that attribute.
+  3. **Stage** unlocks tree tiers: stage N opens tier rows 1 to N (and its Nth active skill, per the 1/2/3/4 rule).
+  4. **Rarity** raises rank caps (placeholder: Common 3, Epic 4, Legendary 5, Mythic 5 plus one extra Mythic-only node in the attribute branch).
+  So content = 3 role branches + 4 attribute branches, written once; each species is only a data row (2 roles + 1 attribute + skill list). Concerns (mine): attributes bring ELEMENTS forward, which the hub lists as a later update; proposal: at foundation an attribute is only a tag plus its branch, with NO element damage matchups until the elements update; evolution keeps the same species and attribute, so a pet's tree only grows; rarity must not raise power past the Control cap and BoostPool clamp (rank caps feed SkillMultiplier only).
+
 ## Pet Master anti-abuse
 - Control XP only to players whose pet did real damage; scales with Qi spent.
 - Control and Bond are minted only by server-spawned kills, once per enemy id. Pet HP is server-owned.
@@ -51,5 +61,5 @@ Essence feeding, evolution trials, release, pet abilities and cooldowns, rhythm-
 - Review focus for any build: duplicate win reports, player leaves mid-fight, profile not loaded yet, pet unequipped mid-fight.
 
 ## Open questions (Pet Master)
-1. ~~Min stage per tier~~ DONE (any tier at any stage). ~~Qi vs Control~~ DONE (max Qi only). Still open: the full Control level table; tier rarity weights per stage.
-2. ~~Pet ability count and cooldowns~~ DONE (1/2/3/4 per stage, Qi cost, server cooldowns). Still open: the actual skill list per pet family (Fang, Hide, Instinct); Command branch node lists; pet-tree respec.
+1. ~~Min stage per tier~~ DONE (any tier at any stage). ~~Qi vs Control~~ DONE (max Qi only). Still open: the full Control level table. ~~Tier rarity~~ DONE (fixed odds per zone).
+2. ~~Pet ability count and cooldowns~~ DONE (1/2/3/4 per stage, Qi cost, server cooldowns). ~~Pet-tree respec~~ DONE (same as player). ~~Tree build~~ DONE (species + attribute + stage + rarity layers). Still open: node and skill lists per role and attribute branch; attribute list; species data rows; whether attribute matchups ever affect damage (elements update).

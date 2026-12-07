@@ -9,11 +9,11 @@ Last updated: 2026-12-07. Purpose: ONE place for everything that is general to t
 | Plan, scope, measures, concerns | claude/pet-master-roadmap.md (v1.0.0.10) | current |
 | Foundation 1: combat, stats, PvP, death, pets in combat | claude/foundation-combat.md (v1.0.0.41) | current, source of truth |
 | Foundation 2: items, currency, forging, loot, bank | claude/foundation-items.md (v1.0.0.25) | current, source of truth |
-| Foundation 3: skills, trees, respec, equipped slots | claude/foundation-skills.md (v1.0.0.14) | current, source of truth |
+| Foundation 3: skills, trees, respec, equipped slots | claude/foundation-skills.md (v1.0.0.15) | current, source of truth |
 | Foundation 4: instrumentation, metrics, cheat signals, sampling | claude/foundation-instrumentation.md (v1.0.0.7) | current, source of truth |
-| Design completion proposals (all remaining open items) | claude/design-completion-proposals.md (v1.0.0.2) | PENDING USER REVIEW |
+| Design completion proposals (all remaining open items) | claude/design-completion-proposals.md (v1.0.0.3) | PENDING USER REVIEW |
 | Class rules (shared mastery rule, class table, Blacksmith) | claude/class-template.md (v1.0.0.5) | current |
-| Pet Master class design (Control, Spiritual Space, pets, Qi) | claude/pet-master-design-notes.md (v1.0.0.16, class-only) | current |
+| Pet Master class design (Control, Spiritual Space, pets, Qi) | claude/pet-master-design-notes.md (v1.0.0.18, class-only) | current |
 | User's older tooling and game notes | claude/notes.md | user's own, not edited |
 | Retention research report | sent to the user as a file; key points are in section 7 below | reference |
 
